@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço Presente Planta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde-escuro: #1a3a0f;
+  --verde-medio: #2d5a1b;
+  --verde-claro: #4a8a2a;
+  --verde-suave: #7ab84a;
+  --terra: #8b5e3c;
+  --areia: #f2ead8;
+  --creme: #faf7f0;
+  --folha: #c8ddb0;
+  --texto: #1e2a18;
+  --texto-suave: #4a5a3a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  background: var(--creme);
+  color: var(--texto);
+  overflow-x: hidden;
+}
+
+/* ===== NAVIGATION ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(250, 247, 240, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(200, 221, 176, 0.4);
+  transition: all 0.3s ease;
+}
+
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--verde-escuro);
+  letter-spacing: 0.5px;
+}
+
+.nav-logo span {
+  color: var(--verde-suave);
+}
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--texto-suave);
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 0.3px;
+  transition: color 0.3s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: var(--verde-suave);
+  transition: width 0.3s;
+}
+
+.nav-links a:hover { color: var(--verde-medio); }
+.nav-links a:hover::after { width: 100%; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 120px 80px 80px 80px;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--verde-suave);
+  margin-bottom: 24px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.2s forwards;
+}
+
+.hero-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(42px, 5vw, 64px);
+  line-height: 1.15;
+  color: var(--verde-escuro);
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.4s forwards;
+}
+
+.hero-titulo em {
+  font-style: italic;
+  color: var(--verde-claro);
+}
+
+.hero-subtitulo {
+  font-size: 18px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--texto-suave);
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.6s forwards;
+}
+
+.hero-desc {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--texto-suave);
+  max-width: 440px;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.8s forwards;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 16px;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1s forwards;
+}
+
+.btn-primario {
+  display: inline-block;
+  padding: 14px 32px;
+  background: var(--verde-medio);
+  color: white;
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.btn-primario:hover {
+  background: var(--verde-escuro);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(29, 58, 15, 0.25);
+}
+
+.btn-secundario {
+  display: inline-block;
+  padding: 14px 32px;
+  border: 1px solid var(--verde-medio);
+  color: var(--verde-medio);
+  text-decoration: none;
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.btn-secundario:hover {
+  background: rgba(45, 90, 27, 0.08);
+}
+
+.hero-right {
+  position: relative;
+  background: var(--verde-escuro);
+  overflow: hidden;
+}
+
+.hero-illustration {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG araucária decorativa */
+.araucaria-bg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.15;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(26,58,15,0.95) 0%, rgba(45,90,27,0.85) 50%, rgba(74,138,42,0.7) 100%);
+}
+
+.hero-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.06;
+  background-image: 
+    radial-gradient(circle at 20% 30%, #7ab84a 1px, transparent 1px),
+    radial-gradient(circle at 80% 70%, #7ab84a 1px, transparent 1px),
+    radial-gradient(circle at 50% 50%, #7ab84a 0.5px, transparent 0.5px);
+  background-size: 40px 40px, 60px 60px, 20px 20px;
+}
+
+.hero-content-right {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  padding: 60px;
+}
+
+.araucaria-svg {
+  width: 280px;
+  height: 320px;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 1s forwards;
+}
+
+.hero-location {
+  margin-top: 32px;
+  color: rgba(200, 221, 176, 0.7);
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeIn 1s ease 1.4s forwards;
+}
+
+/* ===== SOBRE ===== */
+.sobre {
+  padding: 120px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.sobre-label {
+  writing-mode: vertical-lr;
+  transform: rotate(180deg);
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--verde-suave);
+  margin-top: 8px;
+}
+
+.sobre-conteudo {}
+
+.sobre-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  line-height: 1.2;
+  color: var(--verde-escuro);
+  margin-bottom: 32px;
+}
+
+.sobre-titulo em { font-style: italic; color: var(--verde-claro); }
+
+.sobre-texto {
+  font-size: 18px;
+  line-height: 1.9;
+  color: var(--texto-suave);
+  margin-bottom: 24px;
+}
+
+.sobre-autor {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--folha);
+}
+
+.autor-iniciais {
+  width: 56px;
+  height: 56px;
+  background: var(--verde-medio);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.autor-info strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--verde-escuro);
+}
+
+.autor-info span {
+  font-size: 15px;
+  color: var(--texto-suave);
+  font-style: italic;
+}
+
+/* ===== VALORES ===== */
+.valores {
+  background: var(--verde-escuro);
+  padding: 100px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.valores::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -100px;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  background: rgba(122, 184, 74, 0.06);
+}
+
+.valores-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.valores-header {
+  text-align: center;
+  margin-bottom: 72px;
+}
+
+.valores-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--verde-suave);
+  margin-bottom: 16px;
+}
+
+.valores-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: var(--areia);
+  font-style: italic;
+}
+
+.valores-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+
+.valor-card {
+  padding: 36px 32px;
+  border: 1px solid rgba(122, 184, 74, 0.2);
+  border-radius: 2px;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.valor-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 0; height: 2px;
+  background: var(--verde-suave);
+  transition: width 0.4s ease;
+}
+
+.valor-card:hover {
+  border-color: rgba(122, 184, 74, 0.5);
+  background: rgba(122, 184, 74, 0.04);
+}
+
+.valor-card:hover::before { width: 100%; }
+
+.valor-icone {
+  font-size: 28px;
+  margin-bottom: 20px;
+}
+
+.valor-nome {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--areia);
+  margin-bottom: 12px;
+}
+
+.valor-desc {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(200, 221, 176, 0.7);
+}
+
+/* ===== EDUCAÇÃO ===== */
+.educacao {
+  padding: 120px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.educacao-header {
+  margin-bottom: 72px;
+}
+
+.secao-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--verde-suave);
+  margin-bottom: 16px;
+}
+
+.secao-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: var(--verde-escuro);
+  line-height: 1.2;
+  max-width: 560px;
+}
+
+.secao-titulo em { font-style: italic; color: var(--verde-claro); }
+
+.artigos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.artigo-card {
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.artigo-card:hover { transform: translateY(-6px); }
+
+.artigo-imagem {
+  width: 100%;
+  height: 200px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 64px;
+}
+
+.artigo-imagem.verde { background: linear-gradient(135deg, #2d5a1b, #4a8a2a); }
+.artigo-imagem.terra { background: linear-gradient(135deg, #5a3a1b, #8b5e3c); }
+.artigo-imagem.agua { background: linear-gradient(135deg, #1b3a5a, #2a6a8b); }
+
+.artigo-tag {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--verde-suave);
+  margin-bottom: 10px;
+}
+
+.artigo-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--verde-escuro);
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.artigo-resumo {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+
+.artigo-ler {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--verde-medio);
+  font-size: 15px;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.artigo-ler:hover { border-color: var(--verde-medio); }
+
+/* ===== CITAÇÃO ===== */
+.citacao {
+  background: var(--areia);
+  padding: 100px 80px;
+  text-align: center;
+  position: relative;
+}
+
+.citacao-aspas {
+  font-family: 'Playfair Display', serif;
+  font-size: 120px;
+  color: var(--folha);
+  line-height: 0.5;
+  margin-bottom: 40px;
+  display: block;
+}
+
+.citacao-texto {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 3vw, 32px);
+  font-style: italic;
+  color: var(--verde-escuro);
+  max-width: 800px;
+  margin: 0 auto 32px;
+  line-height: 1.6;
+}
+
+.citacao-autor {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--verde-suave);
+}
+
+/* ===== CONTATO ===== */
+.contato {
+  padding: 120px 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.contato-info {}
+
+.contato-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px;
+  color: var(--verde-escuro);
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.contato-titulo em { font-style: italic; color: var(--verde-claro); }
+
+.contato-desc {
+  font-size: 18px;
+  line-height: 1.8;
+  color: var(--texto-suave);
+  margin-bottom: 40px;
+}
+
+.contato-dados {
+  list-style: none;
+}
+
+.contato-dados li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--folha);
+  font-size: 17px;
+  color: var(--texto-suave);
+}
+
+.contato-dados li span {
+  font-size: 20px;
+}
+
+.contato-form {
+  background: var(--verde-escuro);
+  padding: 48px;
+  border-radius: 2px;
+}
+
+.form-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--areia);
+  margin-bottom: 32px;
+  font-style: italic;
+}
+
+.form-grupo {
+  margin-bottom: 20px;
+}
+
+.form-grupo label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--folha);
+  margin-bottom: 8px;
+}
+
+.form-grupo input,
+.form-grupo textarea,
+.form-grupo select {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(200, 221, 176, 0.2);
+  border-radius: 2px;
+  color: var(--areia);
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  transition: border-color 0.3s;
+  outline: none;
+}
+
+.form-grupo input:focus,
+.form-grupo textarea:focus,
+.form-grupo select:focus {
+  border-color: rgba(122, 184, 74, 0.6);
+}
+
+.form-grupo textarea { height: 100px; resize: none; }
+
+.form-grupo select option { background: var(--verde-escuro); }
+
+.form-submit {
+  width: 100%;
+  padding: 14px;
+  background: var(--verde-suave);
+  color: white;
+  border: none;
+  border-radius: 2px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.3s;
+}
+
+.form-submit:hover {
+  background: var(--verde-claro);
+  transform: translateY(-2px);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--verde-escuro);
+  padding: 60px 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(122, 184, 74, 0.1);
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  color: var(--areia);
+}
+
+.footer-logo span { color: var(--verde-suave); }
+
+.footer-info {
+  font-size: 14px;
+  color: rgba(200, 221, 176, 0.5);
+  text-align: center;
+  line-height: 1.8;
+}
+
+.footer-local {
+  font-size: 13px;
+  color: rgba(200, 221, 176, 0.4);
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== MODAL ARTIGO ===== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 58, 15, 0.85);
+  z-index: 200;
+  backdrop-filter: blur(8px);
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--creme);
+  max-width: 700px;
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  border-radius: 2px;
+  padding: 56px;
+  position: relative;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 20px; right: 24px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--texto-suave);
+}
+
+.modal-tag {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--verde-suave);
+  margin-bottom: 16px;
+}
+
+.modal-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  color: var(--verde-escuro);
+  margin-bottom: 24px;
+  line-height: 1.2;
+}
+
+.modal-conteudo {
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--texto-suave);
+}
+
+.modal-conteudo p { margin-bottom: 20px; }
+
+.modal-conteudo h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  color: var(--verde-escuro);
+  margin: 28px 0 12px;
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 100px 40px 60px; }
+  nav { padding: 16px 24px; }
+  .nav-links { gap: 20px; }
+  .sobre { grid-template-columns: 1fr; padding: 80px 40px; gap: 40px; }
+  .sobre-label { writing-mode: horizontal-tb; transform: none; }
+  .valores { padding: 80px 40px; }
+  .valores-grid { grid-template-columns: 1fr; }
+  .educacao { padding: 80px 40px; }
+  .artigos-grid { grid-template-columns: 1fr; }
+  .contato { grid-template-columns: 1fr; padding: 80px 40px; }
+  footer { flex-direction: column; gap: 24px; padding: 40px; text-align: center; }
+  .footer-local { text-align: center; }
+  .modal { padding: 40px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVEGAÇÃO -->
+<nav>
+  <div class="nav-logo">Espaço <span>Presente Planta</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#valores">Valores</a></li>
+    <li><a href="#educacao">Aprender</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Centro Vivente de Ensino Agroecológico</div>
+    <h1 class="hero-titulo">
+      Espaço<br>
+      <em>Presente</em><br>
+      Planta
+    </h1>
+    <p class="hero-subtitulo">Agroecologia, ancestralidade e presença</p>
+    <p class="hero-desc">
+      Um espaço de reconexão com a terra, com o saber ancestral e com a prática viva da agroecologia — no coração do Paraná.
+    </p>
+    <div class="hero-cta">
+      <a href="#educacao" class="btn-primario">Conteúdo Educativo</a>
+      <a href="#contato" class="btn-secundario">Ser Parceiro</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-overlay"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-content-right">
+      <!-- Araucária SVG ilustração -->
+      <svg class="araucaria-svg" viewBox="0 0 280 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tronco -->
+        <rect x="132" y="240" width="16" height="70" rx="3" fill="rgba(139,94,60,0.6)"/>
+        <!-- Camadas da araucária - característica forma piramidal -->
+        <ellipse cx="140" cy="230" rx="22" ry="8" fill="rgba(122,184,74,0.7)"/>
+        <ellipse cx="140" cy="218" rx="28" ry="9" fill="rgba(100,160,55,0.7)"/>
+        <ellipse cx="140" cy="204" rx="36" ry="10" fill="rgba(122,184,74,0.75)"/>
+        <ellipse cx="140" cy="188" rx="44" ry="11" fill="rgba(90,150,45,0.75)"/>
+        <ellipse cx="140" cy="170" rx="52" ry="12" fill="rgba(122,184,74,0.8)"/>
+        <ellipse cx="140" cy="150" rx="60" ry="13" fill="rgba(100,160,55,0.8)"/>
+        <ellipse cx="140" cy="128" rx="68" ry="14" fill="rgba(122,184,74,0.85)"/>
+        <ellipse cx="140" cy="104" rx="74" ry="14" fill="rgba(90,150,45,0.85)"/>
+        <ellipse cx="140" cy="78" rx="68" ry="13" fill="rgba(122,184,74,0.9)"/>
+        <ellipse cx="140" cy="54" rx="56" ry="12" fill="rgba(100,160,55,0.9)"/>
+        <ellipse cx="140" cy="32" rx="40" ry="10" fill="rgba(122,184,74,0.95)"/>
+        <ellipse cx="140" cy="14" rx="22" ry="8" fill="rgba(90,150,45,1)"/>
+        <!-- Pinhões -->
+        <circle cx="100" cy="95" r="5" fill="rgba(200,180,100,0.8)"/>
+        <circle cx="175" cy="115" r="4" fill="rgba(200,180,100,0.7)"/>
+        <circle cx="88" cy="140" r="5" fill="rgba(200,180,100,0.8)"/>
+        <circle cx="185" cy="72" r="4" fill="rgba(200,180,100,0.6)"/>
+        <!-- Estrelas/luz -->
+        <circle cx="60" cy="60" r="1.5" fill="rgba(255,255,200,0.4)"/>
+        <circle cx="220" cy="40" r="1" fill="rgba(255,255,200,0.3)"/>
+        <circle cx="240" cy="150" r="1.5" fill="rgba(255,255,200,0.4)"/>
+        <circle cx="40" cy="180" r="1" fill="rgba(255,255,200,0.3)"/>
+      </svg>
+      <div class="hero-location">Itaperuçu · Paraná · Brasil</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre" id="sobre">
+  <div class="sobre-label">Sobre o projeto</div>
+  <div class="sobre-conteudo reveal">
+    <h2 class="sobre-titulo">Um espaço onde o saber <em>nasce da terra</em></h2>
+    <p class="sobre-texto">
+      O Espaço Presente Planta é uma iniciativa de ensino agroecológico em Itaperuçu, Paraná. Nasce da convergência entre ciência contemporânea e saberes ancestrais indígenas, reconectando a agroecologia às suas raízes mais profundas: a relação ética e sistêmica entre o ser humano e a natureza.
+    </p>
+    <p class="sobre-texto">
+      Em uma área de 1.000 m², estruturamos um espaço demonstrativo e didático com horta mandala, sistemas agroflorestais e metodologia vivencial — onde teoria e prática acontecem juntas, no ritmo da terra.
+    </p>
+    <p class="sobre-texto">
+      <em>Estar presente é o primeiro ato de cuidado com qualquer ser vivo.</em>
+    </p>
+    <div class="sobre-autor">
+      <div class="autor-iniciais">SN</div>
+      <div class="autor-info">
+        <strong>Saulo Nadaline</strong>
+        <span>Biólogo e Agroecologista — Fundador</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="valores" id="valores">
+  <div class="valores-inner">
+    <div class="valores-header reveal">
+      <div class="valores-label">Nossos valores</div>
+      <h2 class="valores-titulo">O que nos orienta</h2>
+    </div>
+    <div class="valores-grid">
+      <div class="valor-card reveal">
+        <div class="valor-icone">🌿</div>
+        <div class="valor-nome">Presença</div>
+        <div class="valor-desc">O cuidado começa pela atenção plena ao que está vivo. Antes de qualquer técnica, aprendemos a observar.</div>
+      </div>
+      <div class="valor-card reveal">
+        <div class="valor-icone">🌲</div>
+        <div class="valor-nome">Ancestralidade</div>
+        <div class="valor-desc">Honramos os saberes indígenas como parte viva do conhecimento agroecológico, não como memória do passado.</div>
+      </div>
+      <div class="valor-card reveal">
+        <div class="valor-icone">🌍</div>
+        <div class="valor-nome">Integração</div>
+        <div class="valor-desc">Conectamos ciência, espiritualidade, natureza e comunidade — porque a vida não se divide em partes.</div>
+      </div>
+      <div class="valor-card reveal">
+        <div class="valor-icone">🤝</div>
+        <div class="valor-nome">Reciprocidade</div>
+        <div class="valor-desc">Aprendemos com a terra tanto quanto ensinamos sobre ela. A troca é o fundamento de toda relação saudável.</div>
+      </div>
+      <div class="valor-card reveal">
+        <div class="valor-icone">🌱</div>
+        <div class="valor-nome">Sustentabilidade</div>
+        <div class="valor-desc">Práticas que regeneram sem extrair além do necessário. O futuro é construído nos gestos de hoje.</div>
+      </div>
+      <div class="valor-card reveal">
+        <div class="valor-icone">📚</div>
+        <div class="valor-nome">Saber Vivo</div>
+        <div class="valor-desc">O conhecimento que não se aplica na terra perde sua força. Aqui, teoria e prática caminham sempre juntas.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCAÇÃO -->
+<section class="educacao" id="educacao">
+  <div class="educacao-header reveal">
+    <div class="secao-label">Conteúdo Educativo</div>
+    <h2 class="secao-titulo">Aprenda com a <em>terra e seus saberes</em></h2>
+  </div>
+  <div class="artigos-grid">
+
+    <div class="artigo-card reveal" onclick="abrirModal('mandala')">
+      <div class="artigo-imagem verde">🌀</div>
+      <div class="artigo-tag">Sistemas de cultivo</div>
+      <h3 class="artigo-titulo">O que é uma Horta Mandala?</h3>
+      <p class="artigo-resumo">Um sistema circular de cultivo inspirado na geometria sagrada, que favorece a biodiversidade e o manejo eficiente da água e dos nutrientes.</p>
+      <a class="artigo-ler">Ler mais →</a>
+    </div>
+
+    <div class="artigo-card reveal" onclick="abrirModal('agrofloresta')">
+      <div class="artigo-imagem terra">🌳</div>
+      <div class="artigo-tag">Agrofloresta</div>
+      <h3 class="artigo-titulo">Agrofloresta: produzir como a floresta produz</h3>
+      <p class="artigo-resumo">A agrofloresta integra árvores, cultivos e animais em harmonia, mimetizando a estrutura das florestas naturais para regenerar o solo e produzir alimento.</p>
+      <a class="artigo-ler">Ler mais →</a>
+    </div>
+
+    <div class="artigo-card reveal" onclick="abrirModal('indigena')">
+      <div class="artigo-imagem agua">🌾</div>
+      <div class="artigo-tag">Saber Ancestral</div>
+      <h3 class="artigo-titulo">O saber indígena na agroecologia</h3>
+      <p class="artigo-resumo">Os povos originários do Paraná desenvolveram por séculos um profundo conhecimento sobre os ecossistemas locais. A agroecologia resgata e valoriza esse legado.</p>
+      <a class="artigo-ler">Ler mais →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- CITAÇÃO -->
+<section class="citacao">
+  <span class="citacao-aspas">"</span>
+  <p class="citacao-texto reveal">
+    A agroecologia não é apenas uma técnica de cultivo — é uma forma de estar no mundo. Aprender é também recordar que somos natureza.
+  </p>
+  <div class="citacao-autor reveal">Saulo Nadaline · Espaço Presente Planta</div>
+</section>
+
+<!-- CONTATO -->
+<section class="contato" id="contato">
+  <div class="contato-info reveal">
+    <div class="secao-label">Conecte-se</div>
+    <h2 class="contato-titulo">Vamos <em>cultivar juntos</em></h2>
+    <p class="contato-desc">
+      O Espaço Presente Planta está aberto a parcerias com instituições de ensino, agricultores, pesquisadores e qualquer pessoa que queira contribuir com este projeto vivo.
+    </p>
+    <ul class="contato-dados">
+      <li><span>📍</span> Itaperuçu, Paraná, Brasil</li>
+      <li><span>👤</span> Saulo Nadaline — Biólogo e Agroecologista</li>
+      <li><span>🌱</span> Centro Vivente de Ensino Agroecológico</li>
+    </ul>
+  </div>
+
+  <div class="contato-form reveal">
+    <div class="form-titulo">Quero ser parceiro</div>
+    <div class="form-grupo">
+      <label>Nome</label>
+      <input type="text" placeholder="Seu nome ou instituição">
+    </div>
+    <div class="form-grupo">
+      <label>E-mail</label>
+      <input type="email" placeholder="seu@email.com">
+    </div>
+    <div class="form-grupo">
+      <label>Tipo de parceria</label>
+      <select>
+        <option value="">Selecione...</option>
+        <option>Instituição de ensino / pesquisa</option>
+        <option>Agricultor familiar</option>
+        <option>Organização / ONG</option>
+        <option>Voluntariado</option>
+        <option>Financiamento / Edital</option>
+        <option>Outro</option>
+      </select>
+    </div>
+    <div class="form-grupo">
+      <label>Mensagem</label>
+      <textarea placeholder="Como você imagina essa parceria?"></textarea>
+    </div>
+    <button class="form-submit" onclick="enviarContato()">Enviar mensagem 🌿</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Espaço <span>Presente Planta</span></div>
+  <div class="footer-info">
+    Centro Vivente de Ensino Agroecológico<br>
+    <span style="font-size:12px;opacity:0.6">© 2025 — Todos os direitos reservados</span>
+  </div>
+  <div class="footer-local">Itaperuçu<br>Paraná · Brasil</div>
+</footer>
+
+<!-- MODAIS DE ARTIGOS -->
+<div class="modal-overlay" id="modal-mandala">
+  <div class="modal">
+    <button class="modal-fechar" onclick="fecharModal('mandala')">✕</button>
+    <div class="modal-tag">Sistemas de Cultivo</div>
+    <h2 class="modal-titulo">O que é uma Horta Mandala?</h2>
+    <div class="modal-conteudo">
+      <p>A horta mandala é um sistema circular de cultivo que combina princípios da permacultura, geometria sagrada e sabedoria popular. Sua forma em espiral ou em círculos concêntricos não é apenas estética — ela tem uma função ecológica profunda.</p>
+      <h3>Por que circular?</h3>
+      <p>O formato circular maximiza o aproveitamento do espaço, facilita o acesso a todas as plantas sem compactar o solo e favorece o microclima interno da horta. No centro, geralmente há um elemento hídrico — como uma bananeira ou um reservatório — que regula a umidade e atrai animais benéficos.</p>
+      <h3>Biodiversidade como princípio</h3>
+      <p>Na mandala, diferentes espécies coexistem em harmonia: plantas fixadoras de nitrogênio, repelentes naturais, produtoras de biomassa e alimentos se combinam de forma inteligente. Essa diversidade imita os processos naturais da floresta e reduz drasticamente a necessidade de intervenções externas.</p>
+      <h3>Dimensão espiritual e ancestral</h3>
+      <p>Para muitos povos indígenas, o círculo representa a totalidade, o ciclo da vida. A mandala na horta resgata essa visão de que cultivar a terra é também um ato de cuidado espiritual — com a vida, com o lugar, com os que virão depois de nós.</p>
+      <p>No Espaço Presente Planta, a horta mandala é o coração do projeto: o lugar onde se começa a aprender, onde as mãos tocam a terra pela primeira vez.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-agrofloresta">
+  <div class="modal">
+    <button class="modal-fechar" onclick="fecharModal('agrofloresta')">✕</button>
+    <div class="modal-tag">Agrofloresta</div>
+    <h2 class="modal-titulo">Agrofloresta: produzir como a floresta produz</h2>
+    <div class="modal-conteudo">
+      <p>A agrofloresta é um sistema de uso da terra que integra árvores, arbustos, cultivos agrícolas e, muitas vezes, animais — tudo no mesmo espaço, ao longo do tempo. É, em essência, aprender a produzir alimentos do mesmo jeito que a floresta produz vida: em abundância, sem desperdício e sem destruir o solo.</p>
+      <h3>Estratos: a organização vertical da floresta</h3>
+      <p>Uma agrofloresta bem planejada tem estratos — como andares de um edifício vivo. No estrato mais alto estão as árvores grandes; abaixo, as frutíferas; depois, os arbustos; no chão, as ervas, raízes e coberturas. Cada camada tem função e cada planta contribui para o todo.</p>
+      <h3>O solo como ser vivo</h3>
+      <p>O grande princípio da agrofloresta é não revolver o solo. Ao cobri-lo com matéria orgânica e permitir que raízes de diferentes profundidades trabalhem em conjunto, criamos um ambiente fértil de forma contínua — exatamente como acontece no chão de uma floresta nativa.</p>
+      <h3>Tempo e sucessão</h3>
+      <p>A agrofloresta trabalha com o conceito de sucessão natural: plantas pioneiras preparam o ambiente para as seguintes. Em poucos anos, um espaço antes degradado pode se transformar em um sistema altamente produtivo e resiliente.</p>
+      <p>No Paraná, a araucária sempre foi parte desse sistema. Os Kaingang e Guarani sabiam disso muito antes da ciência nomear.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-indigena">
+  <div class="modal">
+    <button class="modal-fechar" onclick="fecharModal('indigena')">✕</button>
+    <div class="modal-tag">Saber Ancestral</div>
+    <h2 class="modal-titulo">O saber indígena na agroecologia</h2>
+    <div class="modal-conteudo">
+      <p>Muito antes de existir a palavra "agroecologia", os povos originários do Paraná — especialmente os Kaingang e os Guarani — já praticavam uma relação com a terra que integrava produção de alimento, espiritualidade, cuidado com o ambiente e transmissão de conhecimento entre gerações.</p>
+      <h3>O pinhão e a araucária como sistema</h3>
+      <p>A araucária não era apenas uma árvore para os povos da região — era o centro de um sistema alimentar, cultural e espiritual. O pinhão, rico em carboidratos, era coletado e armazenado com técnicas sofisticadas. As florestas de araucária eram manejadas, não simplesmente exploradas.</p>
+      <h3>Conhecimento botânico profundo</h3>
+      <p>Os povos indígenas identificaram, ao longo de milênios, as propriedades medicinais, nutricionais e ecológicas de centenas de espécies. Esse conhecimento — que a etnobotânica moderna busca sistematizar — é parte essencial do patrimônio agroecológico brasileiro.</p>
+      <h3>Uma ciência de relações</h3>
+      <p>O que diferencia o saber indígena do modelo agroindustrial é que ele nunca tratou a terra como recurso a ser extraído, mas como um ser vivo a ser cultivado em reciprocidade. Essa visão sistêmica e relacional é exatamente o que a agroecologia contemporânea busca resgatar.</p>
+      <p>No Espaço Presente Planta, honramos esse legado não como curiosidade histórica, mas como orientação viva para o presente.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+
+reveals.forEach(el => observer.observe(el));
+
+// Modal
+function abrirModal(id) {
+  document.getElementById('modal-' + id).classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function fecharModal(id) {
+  document.getElementById('modal-' + id).classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) {
+      overlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
+});
+
+// Contato
+function enviarContato() {
+  alert('Mensagem enviada! Em breve entraremos em contato. 🌿');
+}
+
+// Nav scroll effect
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 50) {
+    nav.style.boxShadow = '0 4px 20px rgba(26,58,15,0.1)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+</script>
+</body>
+</html>
